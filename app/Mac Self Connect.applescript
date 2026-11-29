@@ -65,8 +65,8 @@ on run
 	end if
 
 	-- 3. Open Screen Sharing on the relay. In the sign-in box, use the OTHER
-	--    account's short name and password, then choose to connect to a
-	--    virtual display.
+	--    account's short name and password, then choose "Log in as yourself"
+	--    (meaning the account you just typed).
 	open location "vnc://127.0.0.1:" & relayPort
 
 	-- Using someone else's relay: nothing for us to clean up, so we're done.

@@ -14,4 +14,4 @@ How to do it:
 - Tell me that macOS will show a "Background Items Added" notice for "nc", which is the relay, and that I should leave it on in System Settings > General > Login Items.
 - Tell me how to undo it all, and give me one command that does.
 
-When the sign-in box appears, I sign in with the OTHER account's short name and password and choose the option to connect to a virtual display.
+When the sign-in box appears, I sign in with the OTHER account's short name and password and choose "Log in as yourself" (meaning the account I just typed).

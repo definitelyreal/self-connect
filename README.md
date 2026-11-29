@@ -56,7 +56,7 @@ What it changes: one login item, `~/Library/LaunchAgents/local.screenshare-self-
 ## Signing in
 
 1. In the Screen Sharing sign-in box, use the **other** account's short name and password.
-2. Choose the option to connect to a **virtual display** (the wording varies by macOS version).
+2. When Screen Sharing asks how to connect, choose **Log in as yourself**. ("Yourself" means the account whose name and password you just typed.)
 
 You get that account's own desktop in a window, and your session stays as it is. Signing in as yourself shows your own screen inside itself; that's expected.
 
