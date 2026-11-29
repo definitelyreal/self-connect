@@ -1,9 +1,11 @@
 <!-- ai-suggestion:unverified | session:3944c96b-98ad-477a-b7b8-e0ca733778cb | date:2026-11-29 -->
-# mac-screenshare-self-connect
+![Mac Self Connect: screen share to another user account on the same Mac](docs/header.png)
+
+# Mac Self Connect
 
 Open a Screen Sharing window onto **another user account on the same Mac**, while you stay logged in to your own.
 
-macOS won't let Screen Sharing connect to the Mac it is running on. This sets up a tiny relay: macOS listens on `127.0.0.1:5901` (reachable from this Mac only) and passes each connection to the Mac's own Screen Sharing. You connect to `127.0.0.1:5901` and sign in as the other account.
+macOS won't let Screen Sharing connect to the Mac it is running on. Mac Self Connect gets around that with a tiny relay: macOS listens on `127.0.0.1:5901` (reachable from this Mac only) and passes each connection to the Mac's own Screen Sharing. You connect to the relay and sign in as the other account.
 
 ## Before you start
 
@@ -15,9 +17,23 @@ System Settings > General > Sharing > **Screen Sharing**: turn it on. Then, unde
 
 (Screen Sharing lets other computers on your network ask to connect, protected by your account passwords. These settings keep that as tight as it can be.)
 
-## Set it up
+## Option 1: the app
 
-In Terminal, download the script:
+**Mac Self Connect.app** is a small AppleScript app. Open it and Screen Sharing comes up at the sign-in box. Quit Screen Sharing and the relay stops and the app quits. Nothing is installed in the background, and nothing runs while the app is closed.
+
+It isn't a black box: open it in Script Editor (or read [`app/Mac Self Connect.applescript`](app/Mac%20Self%20Connect.applescript)) to see every step. The relay's settings are in [`app/relay.plist`](app/relay.plist).
+
+Build it on your own Mac and put it in Applications, in Terminal:
+
+```bash
+cd ~/Downloads && curl -fsSL https://github.com/mikemorgenstern/mac-screenshare-self-connect/archive/refs/heads/main.zip -o mac-self-connect.zip && unzip -oq mac-self-connect.zip && bash mac-screenshare-self-connect-main/app/build-app.sh --install
+```
+
+Built on your Mac, it opens without any "unidentified developer" warning. To remove it, drag it to the Trash.
+
+## Option 2: an always-on relay (no app)
+
+If you'd rather have `127.0.0.1:5901` work any time without opening an app, install the relay as a login item. Download the script:
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/mikemorgenstern/mac-screenshare-self-connect/main/screen-share-another-account-setup.sh
@@ -29,33 +45,27 @@ Then run it (it's short and commented, so read it first if you like):
 bash screen-share-another-account-setup.sh
 ```
 
-It checks that Screen Sharing is on, installs the relay, tests it, and opens the Screen Sharing sign-in box.
-
-## Use it
-
-1. In Screen Sharing, connect to `127.0.0.1:5901` (or run `open vnc://127.0.0.1:5901`).
-2. Sign in with the **other** account's short name and password.
-3. Choose the option to connect to a **virtual display** (the wording varies by macOS version).
-
-You get that account's own desktop in a window, and your session stays as it is. Signing in as yourself shows your own screen inside itself; that's expected.
-
-## Remove it
+It checks that Screen Sharing is on, installs the relay, tests it, and opens the Screen Sharing sign-in box. To remove it:
 
 ```bash
 bash screen-share-another-account-setup.sh --uninstall
 ```
 
-## What it changes
+What it changes: one login item, `~/Library/LaunchAgents/local.screenshare-self-relay.plist`. Nothing runs until you connect, and it listens on `127.0.0.1` only. macOS shows a "Background Items Added" notice and lists it in System Settings > General > Login Items as **nc**. Leave it on; turning it off stops the relay. Nothing else changes: no SSH, no Remote Login, no passwords stored, no system settings changed.
 
-- One login item: `~/Library/LaunchAgents/local.screenshare-self-relay.plist`. Nothing runs until you connect, and it listens on `127.0.0.1` only.
-- macOS shows a "Background Items Added" notice, and the item appears in System Settings > General > Login Items as **nc**. Leave it on; turning it off stops the relay.
-- Nothing else: no SSH, no Remote Login, no passwords stored, no system settings changed.
+## Signing in
+
+1. In the Screen Sharing sign-in box, use the **other** account's short name and password.
+2. Choose the option to connect to a **virtual display** (the wording varies by macOS version).
+
+You get that account's own desktop in a window, and your session stays as it is. Signing in as yourself shows your own screen inside itself; that's expected.
 
 ## Prefer an AI assistant?
 
-Paste [`prompt-for-an-ai-assistant.txt`](prompt-for-an-ai-assistant.txt) into Claude Code (or another assistant that can run commands on your Mac). It describes the same setup with the same limits.
+Paste [`prompt-for-an-ai-assistant.txt`](prompt-for-an-ai-assistant.txt) into Claude Code (or another assistant that can run commands on your Mac). It describes the always-on relay with the same limits.
 
 ## Notes
 
-- Port 5901 taken? Use another: `PORT=5911 bash screen-share-another-account-setup.sh`, then connect to `127.0.0.1:5911`.
+- Port 5901 taken? The app picks the next free port by itself. For the script: `PORT=5911 bash screen-share-another-account-setup.sh`, then connect to `127.0.0.1:5911`.
+- If something on this Mac already leads to Screen Sharing on one of those ports (an SSH tunnel you set up, or Option 2), the app uses it instead of starting its own relay.
 - Tested on macOS 27. The relay uses launchd's inetd-style sockets, which Apple's documentation discourages for new projects. If a future macOS drops them, an SSH tunnel (`ssh -N -L 5901:127.0.0.1:5900 localhost`, with Remote Login on) does the same job.

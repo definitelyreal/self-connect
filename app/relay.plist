@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Self Connect's relay. While the app is open, macOS listens on 127.0.0.1 (this Mac only)
+     at the port below and, for each connection, runs nc to pass it to Screen Sharing (5900).
+     The app fills in the port it picked. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.selfconnect.relay</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/nc</string>
+		<string>127.0.0.1</string>
+		<string>5900</string>
+	</array>
+	<key>inetdCompatibility</key>
+	<dict>
+		<key>Wait</key>
+		<false/>
+	</dict>
+	<key>Sockets</key>
+	<dict>
+		<key>Listener</key>
+		<dict>
+			<key>SockNodeName</key>
+			<string>127.0.0.1</string>
+			<key>SockServiceName</key>
+			<string>5901</string>
+			<key>SockType</key>
+			<string>stream</string>
+			<key>SockFamily</key>
+			<string>IPv4</string>
+		</dict>
+	</dict>
+</dict>
+</plist>
