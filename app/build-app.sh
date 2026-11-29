@@ -47,7 +47,8 @@ if [ -f app/icon.png ]; then
 fi
 
 if [ -n "${SIGN_ID:-}" ]; then
-  codesign --force --deep --options runtime --timestamp --sign "$SIGN_ID" "$OUT"
+  # SIGN_KEYCHAIN (optional): sign from a separate keychain that isn't in your keychain list.
+  codesign --force --deep --options runtime --timestamp ${SIGN_KEYCHAIN:+--keychain "$SIGN_KEYCHAIN"} --sign "$SIGN_ID" "$OUT"
 else
   codesign --force --deep --sign - "$OUT"
 fi
