@@ -1,0 +1,17 @@
+Paste this into Claude Code (or another AI assistant that can run commands on your Mac):
+
+---
+
+On this Mac, set me up so I can open a Screen Sharing window onto a different user account on this same Mac while I stay logged in to my own account.
+
+How to do it:
+- macOS refuses to screen-share to its own address, so add a local relay: a per-user LaunchAgent in ~/Library/LaunchAgents that uses launchd's Sockets with inetdCompatibility (Wait false) and runs /usr/bin/nc 127.0.0.1 5900 for each connection. Use port 5901, or another free port from 1024 to 65535 if 5901 is taken. Don't add the -N option: macOS nc reads it differently.
+- The listener must accept connections from this Mac only: set SockNodeName to 127.0.0.1 and SockFamily to IPv4. Prove it afterwards: netstat -an -p tcp | grep LISTEN | grep <port> must show only 127.0.0.1.
+- Don't use SSH and don't turn on Remote Login; the relay doesn't need them.
+- First check that Screen Sharing (port 5900) is on. If it isn't, tell me to turn it on in System Settings > General > Sharing, and wait. Don't change system settings yourself. Remind me, under Screen Sharing's (i) button, to set "Allow access for" to "Only these users", and to leave "Anyone may request permission to control screen" and "VNC viewers may control screen with password" off.
+- Never type or store any password. I will type the other account's password into Screen Sharing's own sign-in box.
+- Test it: connecting to the relay port should get a greeting that starts "RFB". Then open vnc://127.0.0.1:<the port you used> for me.
+- Tell me that macOS will show a "Background Items Added" notice for "nc", which is the relay, and that I should leave it on in System Settings > General > Login Items.
+- Tell me how to undo it all, and give me one command that does.
+
+When the sign-in box appears, I sign in with the OTHER account's short name and password and choose the option to connect to a virtual display.
