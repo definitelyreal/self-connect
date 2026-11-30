@@ -23,13 +23,15 @@ System Settings > General > Sharing > **Screen Sharing**: turn it on. Then, unde
 
 It isn't a black box: open it in Script Editor (or read [`app/Self Connect.applescript`](app/Self%20Connect.applescript)) to see every step. The relay's settings are in [`app/relay.plist`](app/relay.plist).
 
-Build it on your own Mac and put it in Applications, in Terminal:
+**Download it (easiest):** get **[Self-Connect.zip](https://github.com/mikemorgenstern/self-connect/releases/latest/download/Self-Connect.zip)** from the [latest release](https://github.com/mikemorgenstern/self-connect/releases/latest), open it, and drag **Self Connect** into Applications. It's signed with a Developer ID and notarized by Apple, so it opens without warnings.
+
+**Or build it yourself** on your own Mac and put it in Applications, in Terminal:
 
 ```bash
 cd ~/Downloads && curl -fsSL https://github.com/mikemorgenstern/self-connect/archive/refs/heads/main.zip -o self-connect.zip && unzip -oq self-connect.zip && bash self-connect-main/app/build-app.sh --install
 ```
 
-Built on your Mac, it opens without any "unidentified developer" warning. To remove it, drag it to the Trash.
+Built on your own Mac, it also opens without warnings. To remove either one, drag it to the Trash.
 
 ## Option 2: an always-on relay (no app)
 
@@ -58,7 +60,7 @@ What it changes: one login item, `~/Library/LaunchAgents/local.screenshare-self-
 1. In the Screen Sharing sign-in box, use the **other** account's short name and password.
 2. When Screen Sharing asks how to connect, choose **Log in as yourself**. ("Yourself" means the account whose name and password you just typed.)
 
-You get that account's own desktop in a window, and your session stays as it is. Signing in as yourself shows your own screen inside itself; that's expected.
+You get that account's own desktop in a window, and your session stays as it is. (If you sign in with the account you're already using, you'll see your own screen inside itself; that's expected.)
 
 ## Prefer an AI assistant?
 

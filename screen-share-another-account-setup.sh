@@ -134,7 +134,7 @@ say "  1. Open Screen Sharing and connect to 127.0.0.1:$PORT (or run: open vnc:/
 say "  2. Sign in with the OTHER account's short name and password."
 say "  3. When asked how to connect, choose \"Log in as yourself\" (meaning the account you just typed)."
 say "     You get that account's own desktop in a window; your session stays as it is."
-say "  (Signing in as yourself shows your own screen inside itself. That is expected.)"
+say "  (Signing in with the account you are already using shows your own screen inside itself. That is expected.)"
 say ""
 say "macOS may show a \"Background Items Added\" notice for \"nc\". That is this relay; leave it on."
 say "To remove it later: bash $0 --uninstall"
