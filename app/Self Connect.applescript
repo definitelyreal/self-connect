@@ -1,4 +1,4 @@
--- Mac Self Connect
+-- Self Connect
 --
 -- Opens Screen Sharing onto ANOTHER user account on this same Mac,
 -- while you stay logged in to your own.
@@ -28,8 +28,8 @@ on run
 	-- 1. Screen Sharing has to be on (System Settings > General > Sharing).
 	if not portOpen(5900) then
 		set reply to button returned of (display dialog "Screen Sharing is turned off on this Mac." & return & return & ¬
-			"Turn it on in System Settings > General > Sharing, then open Mac Self Connect again." buttons {"Quit", "Open Sharing Settings"} ¬
-			default button 2 with title "Mac Self Connect" with icon caution)
+			"Turn it on in System Settings > General > Sharing, then open Self Connect again." buttons {"Quit", "Open Sharing Settings"} ¬
+			default button 2 with title "Self Connect" with icon caution)
 		if reply is "Open Sharing Settings" then open location "x-apple.systempreferences:com.apple.Sharing-Settings.extension"
 		quit
 		return
@@ -48,7 +48,7 @@ on run
 				startRelay(p)
 			on error errText
 				display dialog "Couldn't start the relay on port " & p & "." & return & return & errText ¬
-					buttons {"Quit"} default button 1 with title "Mac Self Connect" with icon stop
+					buttons {"Quit"} default button 1 with title "Self Connect" with icon stop
 				quit
 				return
 			end try
@@ -59,7 +59,7 @@ on run
 	end repeat
 	if relayPort is 0 then
 		display dialog "No free port between " & firstPort & " and " & lastPort & "." ¬
-			buttons {"Quit"} default button 1 with title "Mac Self Connect" with icon stop
+			buttons {"Quit"} default button 1 with title "Self Connect" with icon stop
 		quit
 		return
 	end if

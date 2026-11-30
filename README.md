@@ -1,11 +1,11 @@
 <!-- ai-suggestion:unverified | session:3944c96b-98ad-477a-b7b8-e0ca733778cb | date:2026-11-29 -->
-![Mac Self Connect: screen share to another user account on the same Mac](docs/header.png)
+![Self Connect: screen share to another user account on the same Mac](docs/header.png)
 
-# Mac Self Connect
+# Self Connect
 
 Open a Screen Sharing window onto **another user account on the same Mac**, while you stay logged in to your own.
 
-macOS won't let Screen Sharing connect to the Mac it is running on. Mac Self Connect gets around that with a tiny relay: macOS listens on `127.0.0.1:5901` (reachable from this Mac only) and passes each connection to the Mac's own Screen Sharing. You connect to the relay and sign in as the other account.
+macOS won't let Screen Sharing connect to the Mac it is running on. Self Connect gets around that with a tiny relay: macOS listens on `127.0.0.1:5901` (reachable from this Mac only) and passes each connection to the Mac's own Screen Sharing. You connect to the relay and sign in as the other account.
 
 ## Before you start
 
@@ -19,14 +19,14 @@ System Settings > General > Sharing > **Screen Sharing**: turn it on. Then, unde
 
 ## Option 1: the app
 
-**Mac Self Connect.app** is a small AppleScript app. Open it and Screen Sharing comes up at the sign-in box. Quit Screen Sharing and the relay stops and the app quits. Nothing is installed in the background, and nothing runs while the app is closed.
+**Self Connect.app** is a small AppleScript app. Open it and Screen Sharing comes up at the sign-in box. Quit Screen Sharing and the relay stops and the app quits. Nothing is installed in the background, and nothing runs while the app is closed.
 
-It isn't a black box: open it in Script Editor (or read [`app/Mac Self Connect.applescript`](app/Mac%20Self%20Connect.applescript)) to see every step. The relay's settings are in [`app/relay.plist`](app/relay.plist).
+It isn't a black box: open it in Script Editor (or read [`app/Self Connect.applescript`](app/Self%20Connect.applescript)) to see every step. The relay's settings are in [`app/relay.plist`](app/relay.plist).
 
 Build it on your own Mac and put it in Applications, in Terminal:
 
 ```bash
-cd ~/Downloads && curl -fsSL https://github.com/mikemorgenstern/mac-screenshare-self-connect/archive/refs/heads/main.zip -o mac-self-connect.zip && unzip -oq mac-self-connect.zip && bash mac-screenshare-self-connect-main/app/build-app.sh --install
+cd ~/Downloads && curl -fsSL https://github.com/mikemorgenstern/self-connect/archive/refs/heads/main.zip -o self-connect.zip && unzip -oq self-connect.zip && bash self-connect-main/app/build-app.sh --install
 ```
 
 Built on your Mac, it opens without any "unidentified developer" warning. To remove it, drag it to the Trash.
@@ -36,7 +36,7 @@ Built on your Mac, it opens without any "unidentified developer" warning. To rem
 If you'd rather have `127.0.0.1:5901` work any time without opening an app, install the relay as a login item. Download the script:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/mikemorgenstern/mac-screenshare-self-connect/main/screen-share-another-account-setup.sh
+curl -fsSLO https://raw.githubusercontent.com/mikemorgenstern/self-connect/main/screen-share-another-account-setup.sh
 ```
 
 Then run it (it's short and commented, so read it first if you like):

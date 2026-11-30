@@ -1,7 +1,7 @@
 #!/bin/bash
-# Builds "Mac Self Connect.app" from the readable source next to this script.
+# Builds "Self Connect.app" from the readable source next to this script.
 #
-#   bash app/build-app.sh                 -> build/Mac Self Connect.app (signed for this Mac only)
+#   bash app/build-app.sh                 -> build/Self Connect.app (signed for this Mac only)
 #   bash app/build-app.sh --install       -> same, then copied into /Applications
 #                                            (or ~/Applications if /Applications isn't writable)
 #   SIGN_ID="Developer ID Application: ..." bash app/build-app.sh
@@ -12,8 +12,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-SRC="app/Mac Self Connect.applescript"
-OUT="build/Mac Self Connect.app"
+SRC="app/Self Connect.applescript"
+OUT="build/Self Connect.app"
 BUNDLE_ID="io.github.mikemorgenstern.selfconnect"
 VERSION="1.0"
 
@@ -60,8 +60,8 @@ if [ "${1:-}" = "--install" ]; then
   DEST="${DEST:-/Applications}"
   [ -w "$DEST" ] || DEST="$HOME/Applications"
   mkdir -p "$DEST"
-  rm -rf "$DEST/Mac Self Connect.app"
+  rm -rf "$DEST/Self Connect.app"
   cp -R "$OUT" "$DEST/"
-  echo "Installed: $DEST/Mac Self Connect.app"
+  echo "Installed: $DEST/Self Connect.app"
   echo "Open it from Applications or Spotlight. To remove it, drag it to the Trash."
 fi
