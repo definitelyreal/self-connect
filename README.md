@@ -1,11 +1,16 @@
-<!-- ai-suggestion:unverified | session:3944c96b-98ad-477a-b7b8-e0ca733778cb | date:2026-11-29 -->
 ![Self Connect: screen share to another user account on the same Mac](docs/header.png)
 
 # Self Connect
 
-Open a Screen Sharing window onto **another user account on the same Mac**, while you stay logged in to your own.
+**It hasn't been possible to log into multiple accounts at the same time on a mac. Here's a workaround.**
 
-macOS won't let Screen Sharing connect to the Mac it is running on. Self Connect gets around that with a tiny relay: macOS listens on `127.0.0.1:5901` (reachable from this Mac only) and passes each connection to the Mac's own Screen Sharing. You connect to the relay and sign in as the other account.
+MacOS lets you screen share to a remote computer as a user account that's not logged in and run most programs, but it doesn't allow this when you are sitting at the computer. Self Connect gets around that with a tiny relay: macOS listens on `127.0.0.1:5901` (reachable from this Mac only) and passes each connection to the Mac's own Screen Sharing. You connect to the relay and sign in as the other account.
+
+This is a bit of AppleScript that sets it up for you. [Download the release](https://github.com/mikemorgenstern/self-connect/releases/latest/download/Self-Connect.zip) and load it in AppleScript to see what code is running.
+
+One thing I'm using it for is keeping two Dropbox instances open at the same time to sync some folders to my local drive and some to my external. You could also use it to have agents run screen control on your secondary account.
+
+Enjoy and please send PRs! Thanks to my pair programmer Claude for writing the whole thing.
 
 ## Before you start
 
@@ -62,9 +67,9 @@ What it changes: one login item, `~/Library/LaunchAgents/local.screenshare-self-
 
 You get that account's own desktop in a window, and your session stays as it is. (If you sign in with the account you're already using, you'll see your own screen inside itself; that's expected.)
 
-## Prefer an AI assistant?
+## Prefer to have your AI set it up?
 
-Paste [`prompt-for-an-ai-assistant.txt`](prompt-for-an-ai-assistant.txt) into Claude Code (or another assistant that can run commands on your Mac). It describes the always-on relay with the same limits.
+Paste [`prompt-for-an-ai-assistant.txt`](prompt-for-an-ai-assistant.txt) into Claude / Codex / etc. It describes the always-on relay with the same limits.
 
 ## Notes
 
