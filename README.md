@@ -6,7 +6,7 @@
 
 MacOS lets you screen share to a remote computer as a user account that's not logged in and run most programs, but it doesn't allow this when you are sitting at the computer. Self Connect gets around that with a tiny relay: macOS listens on `127.0.0.1:5901` (reachable from this Mac only) and passes each connection to the Mac's own Screen Sharing. You connect to the relay and sign in as the other account.
 
-This is a bit of AppleScript that sets it up for you. [Download the release](https://github.com/mikemorgenstern/self-connect/releases/latest/download/Self-Connect.zip) and load it in AppleScript to see what code is running.
+This is a bit of AppleScript that sets it up for you. **[Download the release](https://github.com/mikemorgenstern/self-connect/releases/latest/download/Self-Connect.zip)** and load it in AppleScript to see what code is running.
 
 One thing I'm using it for is keeping two Dropbox instances open at the same time to sync some folders to my local drive and some to my external. You could also use it to have agents run screen control on your secondary account.
 
