@@ -6,7 +6,7 @@
 
 MacOS lets you screen share to a remote computer as a user account that's not logged in and run most programs, but it doesn't allow this when you are sitting at the computer. Self Connect gets around that with a tiny relay: macOS listens on `127.0.0.1:5901` (reachable from this Mac only) and passes each connection to the Mac's own Screen Sharing. You connect to the relay and sign in as the other account.
 
-This is a bit of AppleScript that sets it up for you. **[Download the release](https://github.com/mikemorgenstern/self-connect/releases/latest/download/Self-Connect.zip)** and load it in AppleScript to see what code is running.
+This is a bit of AppleScript that sets it up for you. **[Download the release](https://github.com/definitelyreal/self-connect/releases/latest/download/Self-Connect.zip)** and load it in AppleScript to see what code is running.
 
 One thing I'm using it for is keeping two Dropbox instances open at the same time to sync some folders to my local drive and some to my external. You could also use it to have agents run screen control on your secondary account.
 
@@ -28,12 +28,12 @@ System Settings > General > Sharing > **Screen Sharing**: turn it on. Then, unde
 
 It isn't a black box: open it in Script Editor (or read [`app/Self Connect.applescript`](app/Self%20Connect.applescript)) to see every step. The relay's settings are in [`app/relay.plist`](app/relay.plist).
 
-**Download it (easiest):** get **[Self-Connect.zip](https://github.com/mikemorgenstern/self-connect/releases/latest/download/Self-Connect.zip)** from the [latest release](https://github.com/mikemorgenstern/self-connect/releases/latest), open it, and drag **Self Connect** into Applications. It's signed with a Developer ID and notarized by Apple, so it opens without warnings.
+**Download it (easiest):** get **[Self-Connect.zip](https://github.com/definitelyreal/self-connect/releases/latest/download/Self-Connect.zip)** from the [latest release](https://github.com/definitelyreal/self-connect/releases/latest), open it, and drag **Self Connect** into Applications. It's signed with a Developer ID and notarized by Apple, so it opens without warnings.
 
 **Or build it yourself** on your own Mac and put it in Applications, in Terminal:
 
 ```bash
-cd ~/Downloads && curl -fsSL https://github.com/mikemorgenstern/self-connect/archive/refs/heads/main.zip -o self-connect.zip && unzip -oq self-connect.zip && bash self-connect-main/app/build-app.sh --install
+cd ~/Downloads && curl -fsSL https://github.com/definitelyreal/self-connect/archive/refs/heads/main.zip -o self-connect.zip && unzip -oq self-connect.zip && bash self-connect-main/app/build-app.sh --install
 ```
 
 Built on your own Mac, it also opens without warnings. To remove either one, drag it to the Trash.
@@ -43,7 +43,7 @@ Built on your own Mac, it also opens without warnings. To remove either one, dra
 If you'd rather have `127.0.0.1:5901` work any time without opening an app, install the relay as a login item. Download the script:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/mikemorgenstern/self-connect/main/screen-share-another-account-setup.sh
+curl -fsSLO https://raw.githubusercontent.com/definitelyreal/self-connect/main/screen-share-another-account-setup.sh
 ```
 
 Then run it (it's short and commented, so read it first if you like):
